@@ -197,7 +197,7 @@ t
 library(stats4)
 library(VGAM)
 library(stargazer)
-# Define Maxwell Distribution functions
+# Define Cauchy Distribution functions
 rcauchy <- function(n, location=0, scale=1) {
   u <- runif(n, min=0, max=1)
   X <- location + scale * tan(pi * (u - 0.5))
@@ -490,8 +490,7 @@ for (DistNum in Range) {
       sigma_hat <-1# est$sigma_hat
       
       Xstar <- sort(rcauchy(n, mu_hat, sigma_hat))
-    
-      
+
       TS_KS[j, ] <- c(KSn(X), KSn(Xstar))
       TS_CV[j, ] <- c(CVn(X), CVn(Xstar))
       TS_AD[j, ] <- c(ADn(X), ADn(Xstar))
@@ -503,9 +502,7 @@ for (DistNum in Range) {
       TS_KL[j, ] <- c(KLn(X, m), KLn(Xstar, m))
       TS_HE[j, ] <- c(HEn(X, m), HEn(Xstar, m))
       TS_QC[j, ] <- c(Qn_Cauchy(X), Qn_Cauchy(Xstar))
-      
     }
-    
     p[1]  <- powersWS(TS_KS, alpha)
     p[2]  <- powersWS(TS_CV, alpha)
     p[3]  <- powersWS(TS_AD, alpha)
